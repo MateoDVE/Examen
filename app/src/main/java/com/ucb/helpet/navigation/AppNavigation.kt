@@ -20,6 +20,8 @@ import com.ucb.helpet.features.login.presentation.LoginViewModel
 import com.ucb.helpet.features.login.presentation.forgotpassword.ForgotPasswordScreen
 import com.ucb.helpet.features.login.presentation.register.RegisterScreen
 import com.ucb.helpet.features.splash.presentation.SplashScreen
+import com.ucb.helpet.features.time.presentation.TimeView
+import com.ucb.helpet.features.time.presentation.TimeViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -27,13 +29,17 @@ fun AppNavigation() {
 
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "splash") {
+    NavHost(navController = navController, startDestination = "time") {
 
+
+        composable("time") {
+            val viewModel: TimeViewModel = koinViewModel()
+            TimeView(viewModel = viewModel)
+        }
 
         composable("splash") {
             SplashScreen(navController)
         }
-
 
         composable("login") {
 
